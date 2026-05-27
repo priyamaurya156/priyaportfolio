@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Priya | Graphic & UI/UX Designer | Purple Elegance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Satoshi:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Satoshi', 'Inter', sans-serif;
+            background: #FFFFFF;
+            color: #5B3A8C;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Floating Aqua Circles Background */
+        .floating-aqua {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .aqua-circle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(64, 224, 208, 0.2) 0%, rgba(64, 224, 208, 0.03) 70%);
+            border-radius: 50%;
+            filter: blur(28px);
+            animation: floatAqua 16s infinite alternate ease-in-out;
+        }
+        @keyframes floatAqua {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(35px, -30px) scale(1.12); opacity: 0.5; }
+        }
+        .aqua-circle:nth-child(1) { width: 320px; height: 320px; top: 5%; left: -5%; animation-duration: 18s; }
+        .aqua-circle:nth-child(2) { width: 450px; height: 450px; bottom: 0%; right: -10%; animation-duration: 22s; animation-delay: -4s; }
+        .aqua-circle:nth-child(3) { width: 260px; height: 260px; top: 45%; right: 12%; animation-duration: 15s; animation-delay: -2s; }
+        .aqua-circle:nth-child(4) { width: 380px; height: 380px; bottom: 20%; left: 8%; animation-duration: 20s; animation-delay: -7s; }
+        .aqua-circle:nth-child(5) { width: 200px; height: 200px; top: 70%; left: 25%; animation-duration: 13s; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glass Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(91, 58, 140, 0.12);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #5B3A8C, #8B5FBF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4B2E6E;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: #2C9B9B; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #5B3A8C;
+            color: white;
+            box-shadow: 0 6px 18px rgba(91, 58, 140, 0.2);
+        }
+        .btn-primary:hover { transform: translateY(-3px); background: #6E4CA3; }
+        .btn-outline {
+            border: 1.5px solid #5B3A8C;
+            color: #5B3A8C;
+            background: transparent;
+        }
+        .btn-outline:hover { background: rgba(91, 58, 140, 0.05); transform: translateY(-2px); }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            border-radius: 60px;
+            padding: 12px 26px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            z-index: 999;
+            transition: 0.3s;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+        }
+        .whatsapp-float i { font-size: 1.6rem; animation: pulseWa 1.8s infinite ease; }
+        @keyframes pulseWa {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .whatsapp-float:hover { transform: scale(1.03) translateY(-3px); background: #128C7E; }
+
+        /* Hero Section */
+        .hero { padding: 90px 0 110px 0; }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .hero-content { flex: 1.2; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(64, 224, 208, 0.15);
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(64, 224, 208, 0.4);
+            color: #2C9B9B;
+        }
+
+        /* Typing Text Effect */
+        .typing-wrapper {
+            display: inline-block;
+        }
+        .typed-text {
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #5B3A8C;
+            min-height: 140px;
+        }
+        .typed-cursor {
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: #5B3A8C;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        @media (max-width: 768px) {
+            .typed-text, .typed-cursor { font-size: 2.5rem; }
+        }
+        @media (max-width: 480px) {
+            .typed-text, .typed-cursor { font-size: 2rem; }
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 36px;
+            color: #4B2E6E;
+            max-width: 90%;
+        }
+
+        /* ===== FIXED CIRCULAR PROFILE PHOTO - SHOWS FULL IMAGE ===== */
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .circle-photo {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            /* CRITICAL FIX: contain instead of cover to show full image */
+            object-fit: contain;
+            object-position: center center;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.1);
+            border: 4px solid #5B3A8C;
+            transition: transform 0.4s ease, box-shadow 0.3s, border-color 0.3s;
+            background-color: #f0e6ff;
+        }
+        .circle-photo:hover {
+            transform: scale(1.02);
+            border-color: #8B5FBF;
+            box-shadow: 0 35px 45px rgba(91, 58, 140, 0.2);
+        }
+
+        /* Alternative if you prefer cover but want to adjust position */
+        /* Uncomment below if you want to use cover with specific positioning */
+        /*
+        .circle-photo {
+            object-fit: cover;
+            object-position: 50% 30%;
+        }
+        */
+
+        /* About Purple Double Box */
+        .about-wrapper { display: flex; justify-content: center; margin: 0 auto; }
+        .purple-double-box {
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid #5B3A8C;
+            border-radius: 32px;
+            padding: 48px 56px;
+            max-width: 880px;
+            width: 100%;
+            box-shadow: 12px 12px 0 #8B5FBF, 24px 24px 0 rgba(91, 58, 140, 0.15);
+            transition: 0.3s;
+        }
+        .purple-double-box:hover {
+            box-shadow: 8px 8px 0 #8B5FBF, 18px 18px 0 rgba(91, 58, 140, 0.12);
+            transform: translateY(-4px);
+        }
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #5B3A8C;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        .stats-row div { display: flex; align-items: center; gap: 12px; font-weight: 500; color: #5B3A8C; }
+        .stats-row i { font-size: 1.5rem; color: #40E0D0; }
+
+        section { padding: 90px 0; }
+        .section-sub {
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0.75;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #4B2E6E;
+        }
+        .services-grid, .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card, .portfolio-item, .testimonial-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 32px 24px;
+            border: 1px solid rgba(91, 58, 140, 0.1);
+            transition: 0.4s;
+            text-align: center;
+        }
+        .service-card:hover, .portfolio-item:hover, .testimonial-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.85);
+            border-color: rgba(64, 224, 208, 0.5);
+        }
+        .service-icon { font-size: 2.7rem; margin-bottom: 24px; color: #40E0D0; }
+        .portfolio-img img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 20px;
+            transition: transform 0.5s;
+        }
+        .portfolio-item:hover .portfolio-img img { transform: scale(1.03); }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 45px;
+            text-align: center;
+        }
+        .feature-item i {
+            font-size: 2.4rem;
+            background: rgba(64, 224, 208, 0.12);
+            padding: 18px;
+            border-radius: 60px;
+            color: #40E0D0;
+        }
+        .testimonial-card i { font-size: 2rem; color: #40E0D0; margin-bottom: 16px; }
+
+        /* My Project Section */
+        .my-project-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #F3EEFA 0%, #F8F4FF 100%);
+        }
+        .project-showcase {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .project-showcase h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #5B3A8C;
+            margin-bottom: 16px;
+        }
+        .project-showcase > p {
+            color: #6B4C9A;
+            margin-bottom: 48px;
+            font-size: 1.1rem;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 45px rgba(91, 58, 140, 0.12);
+            transition: transform 0.4s ease, box-shadow 0.3s;
+            border: 1px solid rgba(91, 58, 140, 0.15);
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 35px 55px rgba(91, 58, 140, 0.2);
+        }
+        .project-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        .project-info {
+            padding: 32px;
+            text-align: center;
+        }
+        .project-info h3 {
+            font-size: 1.8rem;
+            color: #5B3A8C;
+            margin-bottom: 12px;
+        }
+        .project-info p {
+            color: #4B2E6E;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .project-tags {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .project-tags span {
+            background: rgba(91, 58, 140, 0.1);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #5B3A8C;
+            font-weight: 500;
+        }
+        .view-project-btn {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 12px 32px;
+            background: #5B3A8C;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .view-project-btn:hover {
+            background: #6E4CA3;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(91, 58, 140, 0.2);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #F8F4FF 0%, #F0E8FA 100%);
+        }
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        .contact-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .contact-header h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #5B3A8C;
+            margin-bottom: 12px;
+        }
+        .contact-header p {
+            font-size: 1.1rem;
+            color: #6B4C9A;
+            opacity: 0.8;
+        }
+        .contact-grid {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 48px;
+            box-shadow: 0 25px 45px rgba(91, 58, 140, 0.1);
+            border: 1px solid rgba(91, 58, 140, 0.15);
+        }
+        .contact-info-panel { flex: 1; }
+        .contact-info-panel h3 { font-size: 1.8rem; color: #5B3A8C; margin-bottom: 20px; }
+        .contact-info-panel > p { color: #4B2E6E; margin-bottom: 32px; line-height: 1.6; }
+        .contact-details { margin-bottom: 32px; }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(91, 58, 140, 0.1);
+        }
+        .contact-item i {
+            width: 48px;
+            height: 48px;
+            background: #5B3A8C;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+        .contact-item:hover i { background: #7D5DAE; transform: scale(1.05); }
+        .contact-item span { font-size: 1rem; color: #4B2E6E; font-weight: 500; }
+        .availability {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(91, 58, 140, 0.1);
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .availability span { font-size: 0.85rem; color: #7B62A2; display: flex; align-items: center; gap: 8px; }
+        .contact-form-panel { flex: 1.2; }
+        .form-group { margin-bottom: 24px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 16px 22px;
+            background: white;
+            border: 2px solid #5B3A8C;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            color: #2E1A4A;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #8B5FBF;
+            box-shadow: 0 0 0 3px rgba(91, 58, 140, 0.15);
+            background: #ffffff;
+        }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #5B3A8C; }
+        .send-btn {
+            background: #5B3A8C;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        .send-btn:hover { background: #6E4CA3; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(91, 58, 140, 0.2); }
+
+        footer { text-align: center; padding: 35px 0; border-top: 1px solid rgba(91, 58, 140, 0.1); color: #8B6BB0; }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.9s ease, transform 0.8s ease;
+        }
+        .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 24px; }
+            .hero-grid { flex-direction: column-reverse; text-align: center; gap: 40px; }
+            .circle-photo { width: 240px; height: 240px; }
+            .purple-double-box { padding: 32px 24px; }
+            .contact-grid { padding: 28px; flex-direction: column; }
+            .contact-header h2 { font-size: 2rem; }
+            .whatsapp-float { padding: 8px 20px; }
+            .project-showcase h2 { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .nav-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-aqua">
+    <div class="aqua-circle"></div>
+    <div class="aqua-circle"></div>
+    <div class="aqua-circle"></div>
+    <div class="aqua-circle"></div>
+    <div class="aqua-circle"></div>
+</div>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Priya.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#myproject">My Project</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<a href="https://wa.me/919044832622?text=Hello%20Priya%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20project." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
+</a>
+
+<main>
+    <!-- Hero Section with FIXED Profile Image -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content scroll-reveal">
+                <div class="hero-badge">✦ Graphic & UI/UX Designer</div>
+                <div class="typing-wrapper">
+                    <span class="typed-text" id="typed-headline"></span>
+                    <span class="typed-cursor">|</span>
+                </div>
+                <p>I create modern branding, UI/UX experiences, social media designs, and visual stories that help businesses grow.</p>
+                <div class="btn-group">
+                    <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+                    <a href="#contact" class="btn btn-outline">Hire Me</a>
+                </div>
+            </div>
+            <div class="hero-image scroll-reveal">
+                <!-- Profile Image - Now shows FULL image inside circle -->
+                <img class="circle-photo" src="https://i.ibb.co/ZzZrm47P/priya.jpg" alt="Priya Profile Photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: rgba(64, 224, 208, 0.02);">
+        <div class="container about-wrapper">
+            <div class="purple-double-box scroll-reveal">
+                <h2 class="section-title">About Priya</h2>
+                <p>Passionate graphic & UI/UX designer specializing in branding, social media creatives, business visuals, and modern digital design. I focus on creating clean, impactful, and user-centered designs that help brands stand out and connect with their audience.</p>
+                <div class="stats-row">
+                    <div><i class="fas fa-award"></i> 2+ Years Exp.</div>
+                    <div><i class="fas fa-globe"></i> 24 Projects</div>
+                    <div><i class="fas fa-heart"></i> UI/UX Focus</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="scroll-reveal"><h2 class="section-title">What I Do</h2><div class="section-sub">Creative solutions for branding, UI/UX, and digital design</div></div>
+            <div class="services-grid">
+                <div class="service-card scroll-reveal"><div class="service-icon"><i class="fab fa-figma"></i></div><h3>UI/UX Design</h3><p>User-centered interfaces, wireframes, prototypes, and seamless experiences.</p></div>
+                <div class="service-card scroll-reveal"><div class="service-icon"><i class="fab fa-instagram"></i></div><h3>Social Media Design</h3><p>Engaging posts, stories, and carousels that boost visibility.</p></div>
+                <div class="service-card scroll-reveal"><div class="service-icon"><i class="fas fa-palette"></i></div><h3>Branding Design</h3><p>Complete visual identity & brand guidelines.</p></div>
+                <div class="service-card scroll-reveal"><div class="service-icon"><i class="fas fa-trademark"></i></div><h3>Logo Design</h3><p>Memorable, timeless logos that capture essence.</p></div>
+                <div class="service-card scroll-reveal"><div class="service-icon"><i class="fas fa-image"></i></div><h3>Banner & Poster</h3><p>Print & digital marketing materials.</p></div>
+                <div class="service-card scroll-reveal"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>Marketing Creatives</h3><p>Ad banners, email templates, and promo visuals.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" style="background: rgba(64, 224, 208, 0.02);">
+        <div class="container">
+            <div class="scroll-reveal"><h2 class="section-title">Selected Work</h2><div class="section-sub">UI/UX projects, branding, and creative designs</div></div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item scroll-reveal"><div class="portfolio-img"><img src="https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=500&h=350&fit=crop" alt="Branding"></div><div class="portfolio-info"><h4>Bloom Cosmetics</h4><p>Branding</p></div></div>
+                <div class="portfolio-item scroll-reveal"><div class="portfolio-img"><img src="https://images.pexels.com/photos/1037992/pexels-photo-1037992.jpeg?auto=compress&cs=tinysrgb&w=500&h=350&fit=crop" alt="Logo"></div><div class="portfolio-info"><h4>Minimalist Mark</h4><p>Logo Design</p></div></div>
+                <div class="portfolio-item scroll-reveal"><div class="portfolio-img"><img src="https://images.pexels.com/photos/7684736/pexels-photo-7684736.jpeg?auto=compress&cs=tinysrgb&w=500&h=350&fit=crop" alt="Social"></div><div class="portfolio-info"><h4>Summer Vibes</h4><p>Social Media</p></div></div>
+                <div class="portfolio-item scroll-reveal"><div class="portfolio-img"><img src="https://images.pexels.com/photos/1588917/pexels-photo-1588917.jpeg?auto=compress&cs=tinysrgb&w=500&h=350&fit=crop" alt="Poster"></div><div class="portfolio-info"><h4>Jazz Festival</h4><p>Poster Design</p></div></div>
+                <div class="portfolio-item scroll-reveal"><div class="portfolio-img"><img src="https://images.pexels.com/photos/5691878/pexels-photo-5691878.jpeg?auto=compress&cs=tinysrgb&w=500&h=350&fit=crop" alt="Branding"></div><div class="portfolio-info"><h4>Nomad Coffee</h4><p>Branding</p></div></div>
+                <div class="portfolio-item scroll-reveal"><div class="portfolio-img"><img src="https://images.pexels.com/photos/4195340/pexels-photo-4195340.jpeg?auto=compress&cs=tinysrgb&w=500&h=350&fit=crop" alt="Social"></div><div class="portfolio-info"><h4>Fashion Week</h4><p>Social Media</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Project Section -->
+    <section id="myproject" class="my-project-section">
+        <div class="container">
+            <div class="project-showcase scroll-reveal">
+                <h2>My Project</h2>
+                <p>Highlighting my latest creative work — a blend of strategy, design, and visual storytelling</p>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/1000x600?text=Marketing+Strategy+Project" alt="Marketing Strategy Project">
+                    <div class="project-info">
+                        <h3>Marketing Strategy Campaign</h3>
+                        <p>A complete branding and marketing strategy visual identity project that helped boost client engagement by 45%. Created modern Instagram post designs, brand guidelines, and promotional creatives.</p>
+                        <div class="project-tags">
+                            <span>Social Media Design</span>
+                            <span>Branding</span>
+                            <span>Marketing</span>
+                        </div>
+                        <a href="#" class="view-project-btn">View Full Project <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Me -->
+    <section>
+        <div class="container">
+            <div class="scroll-reveal"><h2 class="section-title">Why Choose Me</h2><div class="section-sub">What makes my design approach unique</div></div>
+            <div class="features-grid">
+                <div class="feature-item scroll-reveal"><i class="far fa-gem"></i><h4>UI/UX Focused</h4><p>User-first designs that convert.</p></div>
+                <div class="feature-item scroll-reveal"><i class="fas fa-bolt"></i><h4>Fast Delivery</h4><p>Timely results without compromise.</p></div>
+                <div class="feature-item scroll-reveal"><i class="far fa-smile"></i><h4>100% Satisfaction</h4><p>Collaborative & client-driven.</p></div>
+                <div class="feature-item scroll-reveal"><i class="fas fa-comments"></i><h4>Clear Communication</h4><p>Regular updates & transparency.</p></div>
+                <div class="feature-item scroll-reveal"><i class="fas fa-star"></i><h4>Unique Identity</h4><p>Custom, memorable brand style.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section style="background: rgba(64, 224, 208, 0.02);">
+        <div class="container">
+            <div class="scroll-reveal"><h2 class="section-title">Client Love</h2><div class="section-sub">What people say about working with me</div></div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card scroll-reveal"><i class="fas fa-quote-left"></i><p>“Priya's UI/UX expertise transformed our app. Intuitive, modern, and beautifully executed.”</p><div class="client-name" style="margin-top:16px; font-weight:700;">— Rohan Mehta</div></div>
+                <div class="testimonial-card scroll-reveal"><i class="fas fa-quote-left"></i><p>“From social media to branding, her work is top-tier. Highly recommend!”</p><div class="client-name" style="margin-top:16px; font-weight:700;">— Anjali Sharma</div></div>
+                <div class="testimonial-card scroll-reveal"><i class="fas fa-quote-left"></i><p>“Professional, creative, and a true design thinker. Elevated our brand completely.”</p><div class="client-name" style="margin-top:16px; font-weight:700;">— Kabir Singh</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-header scroll-reveal">
+                <h2>Get in Touch</h2>
+                <p>Have a project in mind? Let's create something amazing together</p>
+            </div>
+            <div class="contact-grid scroll-reveal">
+                <div class="contact-info-panel">
+                    <h3>Let's talk</h3>
+                    <p>Feel free to reach out anytime. I'm always excited to discuss new creative opportunities and design challenges.</p>
+                    <div class="contact-details">
+                        <div class="contact-item"><i class="fas fa-user"></i><span>Priya Singh</span></div>
+                        <div class="contact-item"><i class="fas fa-envelope"></i><span>priyasinghmurya56@gmail.com</span></div>
+                        <div class="contact-item"><i class="fas fa-phone-alt"></i><span>+91 9044832622</span></div>
+                        <div class="contact-item"><i class="fab fa-whatsapp"></i><span>+91 9044832622 (WhatsApp)</span></div>
+                    </div>
+                    <div class="availability">
+                        <span><i class="fas fa-clock"></i> Response within 24h</span>
+                        <span><i class="fas fa-shield-alt"></i> 100% Confidential</span>
+                        <span><i class="fas fa-globe"></i> Remote / Worldwide</span>
+                    </div>
+                </div>
+                <div class="contact-form-panel">
+                    <form id="newContactForm">
+                        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Enter your full name" required></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" placeholder="Enter your email address" required></div>
+                        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="Enter your phone number" required></div>
+                        <div class="form-group"><label>Tell me about your project</label><textarea rows="4" placeholder="Briefly describe your project requirements..." required></textarea></div>
+                        <button type="submit" class="send-btn">SEND MESSAGE <i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">© 2025 Priya — Graphic & UI/UX Designer. All rights reserved.</div>
+</footer>
+
+<script>
+    const phrases = ["Creative Graphic Designer", "UI/UX Specialist", "Brand Identity Designer"];
+    let phraseIndex = 0, charIndex = 0, isDeleting = false;
+    const typedElement = document.getElementById('typed-headline');
+    function typeEffect() {
+        const currentPhrase = phrases[phraseIndex];
+        if (isDeleting) {
+            typedElement.textContent = currentPhrase.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            typedElement.textContent = currentPhrase.substring(0, charIndex + 1);
+            charIndex++;
+        }
+        if (!isDeleting && charIndex === currentPhrase.length) { isDeleting = true; setTimeout(typeEffect, 2000); return; }
+        if (isDeleting && charIndex === 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; setTimeout(typeEffect, 300); return; }
+        setTimeout(typeEffect, isDeleting ? 60 : 100);
+    }
+    typeEffect();
+
+    document.querySelectorAll('.nav-links a, .btn-primary[href="#portfolio"], .btn-outline[href="#contact"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId !== "#" && targetId.startsWith("#")) {
+                e.preventDefault();
+                document.querySelector(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    document.getElementById('newContactForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('✨ Thank you for reaching out! Priya will respond within 24 hours.');
+        this.reset();
+    });
+</script>
+</body>
+</html>
